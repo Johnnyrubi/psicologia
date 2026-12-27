@@ -31,3 +31,22 @@ if (linkWhatsapp) {
     a.hidden = false;
   });
 }
+
+// Carrossel de exemplos
+const carrossel = document.querySelector('.carrossel');
+if (carrossel) {
+  const setas = document.querySelectorAll('[data-passo]');
+  const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const atualizar = () => {
+    const fim = carrossel.scrollWidth - carrossel.clientWidth;
+    setas[0].disabled = carrossel.scrollLeft < 8;
+    setas[1].disabled = carrossel.scrollLeft > fim - 8;
+  };
+  setas.forEach((seta) => seta.addEventListener('click', () => {
+    const largura = carrossel.children[1].offsetLeft - carrossel.children[0].offsetLeft;
+    carrossel.scrollBy({ left: largura * Number(seta.dataset.passo), behavior: suave ? 'smooth' : 'auto' });
+  }));
+  carrossel.addEventListener('scroll', atualizar, { passive: true });
+  addEventListener('resize', atualizar);
+  atualizar();
+}
