@@ -19,13 +19,13 @@
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--offwhite); color: var(--tinta); font: 400 1.0625rem/1.7 var(--texto); overflow-x: hidden; }
+body { background: var(--offwhite); color: var(--tinta); font: 400 1.0625rem/1.7 var(--texto); overflow-x: clip; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 400; color: var(--oliva); text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.15; }
 p { text-wrap: pretty; }
 ol, ul { list-style: none; padding: 0; }
 a { color: inherit; text-underline-offset: .25em; }
-section[id] { scroll-margin-top: 1.5rem; }
+section[id] { scroll-margin-top: 4.5rem; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 .miolo { max-width: 76rem; margin-inline: auto; padding-inline: var(--lado); }
 .pular { position: absolute; left: -999px; }
@@ -44,7 +44,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 .botao[hidden] { display: none; }
 
 /* Topo */
-.topo { position: relative; z-index: 2; max-width: 76rem; margin-inline: auto; padding: 1.5rem var(--lado); display: flex; align-items: center; gap: 2rem; }
+.topo { position: sticky; top: 0; z-index: 5; background: var(--offwhite); padding: 1rem max(var(--lado), calc(50% - 38rem + var(--lado))); display: flex; align-items: center; gap: 2rem; }
 .marca { display: flex; align-items: center; gap: .8rem; margin-right: auto; }
 .marca-simbolo { width: 3.1rem; height: 2.05rem; flex: none; }
 .marca-nome { width: 7.4rem; height: 1.65rem; fill: var(--oliva); }
@@ -61,9 +61,9 @@ h1 em { color: var(--marrom); }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2.25rem; }
 .link { font-weight: 500; }
 .broto { position: relative; align-self: end; width: 100%; display: block; overflow: visible; margin-bottom: -1.6%; }
-.sombra { position: absolute; inset: -7rem calc(50% - 50vw) 0; overflow: hidden; pointer-events: none; --s-folha: var(--areia); --s-haste: var(--areia); --s-nervura: transparent; filter: blur(14px); opacity: .42; }
+.sombra { position: absolute; inset: 0 calc(50% - 50vw); mask-image: linear-gradient(transparent, #000 9rem); overflow: hidden; pointer-events: none; --s-folha: var(--areia); --s-haste: var(--areia); --s-nervura: transparent; filter: blur(14px); opacity: .42; }
 .sombra svg { position: absolute; width: 46rem; }
-.sombra svg:first-child { right: -13rem; top: -9rem; transform: rotate(-128deg); }
+.sombra svg:first-child { right: -13rem; top: -14rem; transform: rotate(-128deg); }
 .sombra svg:last-child { left: -24rem; bottom: -14rem; transform: rotate(48deg); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -123,12 +123,9 @@ details p { padding: 0 2.5rem 1.5rem 0; }
 
 /* Contato */
 .contato { background: var(--marrom); color: #fff; padding-block: var(--vao); }
-.contato .miolo { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
+.contato .miolo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 4rem; }
 .contato h2 { color: var(--offwhite); }
-.contato p { margin-block: 1.25rem 2rem; }
-.contato dl > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 1.05rem; border-bottom: 1px solid rgb(241 233 220 / .35); }
-.contato dl > div:last-child { border: 0; }
-dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.contato p { margin-top: 1rem; }
 
 /* Rodapé */
 .rodape { background: var(--tinta); color: var(--offwhite); padding-block: 2.75rem; font-size: .95rem; --s-folha: var(--areia); --s-haste: var(--areia); --s-nervura: var(--tinta); }
@@ -138,7 +135,7 @@ dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
 
 @media (max-width: 52rem) {
   .topo nav { display: none; }
-  .hero, .verbete .miolo, .sobre, .motivos .miolo, .duvidas, .contato .miolo { grid-template-columns: minmax(0, 1fr); }
+  .hero, .verbete .miolo, .sobre, .motivos .miolo, .duvidas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 4rem; }
   .hero { min-height: 0; gap: 0; }
   .hero-texto { padding-block: 2rem 3rem; }
   .broto { width: min(100%, 25rem); justify-self: center; }
@@ -148,6 +145,5 @@ dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 24rem) {
   .marca-nome { width: 6rem; }
   .topo { gap: 1rem; }
-  .contato dl > div { grid-template-columns: 1fr; gap: 0; }
-}
+  }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

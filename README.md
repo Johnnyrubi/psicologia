@@ -6,7 +6,7 @@ HTML, CSS e JavaScript puros, sem instalação. Para ver, abra `index.html` no n
 
 ## Antes de publicar
 
-1. Preencha CRP, WhatsApp, e-mail, Instagram e local em `script.js`.
+1. Preencha o CRP em `script.js`.
 2. Coloque a foto em `assets/julia.jpg` e siga o comentário da seção "Sobre" em `index.html`.
 3. Peça para a Júlia revisar os textos, que foram escritos como sugestão.
 
